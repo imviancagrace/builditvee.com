@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #FAF7F4;
+  color: #1A1210;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom cursor ── */
+#cur-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: #C41230;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, background 0.2s;
+}
+
+#cur-ring {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid #C41230;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: left 0.08s ease, top 0.08s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+  opacity: 0.45;
+}
+
+body:has(a:hover) #cur-dot,
+body:has(button:hover) #cur-dot {
+  transform: translate(-50%, -50%) scale(1.8);
+}
+
+body:has(a:hover) #cur-ring,
+body:has(button:hover) #cur-ring {
+  width: 56px;
+  height: 56px;
+  opacity: 0.25;
+}
+
+/* ── Scroll animations ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.d1 { transition-delay: 0.1s; }
+.reveal.d2 { transition-delay: 0.2s; }
+.reveal.d3 { transition-delay: 0.3s; }
+.reveal.d4 { transition-delay: 0.4s; }
+.reveal.d5 { transition-delay: 0.5s; }
+
+/* ── Skill bar ── */
+.bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C41230 0%, #E8294A 100%);
+  transition: width 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Skill categories ── */
+.skill-category {
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-category:hover {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-color: rgba(196, 18, 48, 0.22) !important;
+}
+
+.skill-children {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.skill-category:hover .skill-children {
+  max-height: 700px;
+  opacity: 1;
+}
+
+.peek-chips {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.skill-category:hover .peek-chips {
+  opacity: 0;
+  transform: translateY(-3px);
+  pointer-events: none;
+}
+
+/* ── Marquee ── */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-inner {
+  animation: marquee 22s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+/* ── Nav underline ── */
+.nav-link {
+  position: relative;
+  color: #6B5E57;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: #C41230;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #1A1210;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ── Scroll caret ── */
+@keyframes caret-drop {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret-drop 1.6s ease-in-out infinite;
+}
+
+/* ── Project card ── */
+.proj-card {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.proj-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(196, 18, 48, 0.12);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .bar-fill {
+    transition: none;
+  }
+
+  .marquee-inner {
+    animation: none;
+  }
+
+  #cur-dot,
+  #cur-ring {
+    display: none;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  .caret {
+    animation: none;
+    opacity: 0.6;
+  }
+}

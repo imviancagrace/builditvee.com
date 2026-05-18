@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Build It Vee - Vianca Martinez',
+  description = 'A software engineer who believes code is a form of art. Dynamic. Intentional. Beautifully structured.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Custom cursor -->
+    <div id="cur-dot"></div>
+    <div id="cur-ring"></div>
+
+    <slot />
+
+    <script>
+      // ── Custom cursor (fine pointer devices only) ──
+      const dot = document.getElementById('cur-dot') as HTMLElement;
+      const ring = document.getElementById('cur-ring') as HTMLElement;
+      let rx = 0, ry = 0;
+
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.addEventListener('mousemove', e => {
+          dot.style.left = e.clientX + 'px';
+          dot.style.top = e.clientY + 'px';
+        });
+
+        function lerpRing() {
+          const mx = parseFloat(dot.style.left) || 0;
+          const my = parseFloat(dot.style.top) || 0;
+          rx += (mx - rx) * 0.14;
+          ry += (my - ry) * 0.14;
+          ring.style.left = rx + 'px';
+          ring.style.top = ry + 'px';
+          requestAnimationFrame(lerpRing);
+        }
+        lerpRing();
+
+        document.querySelectorAll('a, button, .proj-card').forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            ring.style.width = '60px';
+            ring.style.height = '60px';
+            ring.style.opacity = '0.22';
+            dot.style.transform = 'translate(-50%,-50%) scale(1.6)';
+          });
+          el.addEventListener('mouseleave', () => {
+            ring.style.width = '38px';
+            ring.style.height = '38px';
+            ring.style.opacity = '0.45';
+            dot.style.transform = 'translate(-50%,-50%) scale(1)';
+          });
+        });
+      } else {
+        dot.style.display = 'none';
+        ring.style.display = 'none';
+        document.body.style.cursor = 'auto';
+      }
+
+      // ── Scroll reveal ──
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            revealObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+      // ── Skill bar animation ──
+      let barsAnimated = false;
+      const barObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting && !barsAnimated) {
+            barsAnimated = true;
+            document.querySelectorAll('.bar-fill').forEach((bar, i) => {
+              const target = bar.getAttribute('data-width');
+              setTimeout(() => {
+                (bar as HTMLElement).style.width = target ?? '0%';
+              }, i * 80);
+            });
+            barObs.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+
+      const stackSection = document.getElementById('stack');
+      if (stackSection) barObs.observe(stackSection);
+
+      // ── Skill category hover: animate mini-bars ──
+      document.querySelectorAll('.skill-category').forEach(cat => {
+        cat.addEventListener('mouseenter', () => {
+          cat.querySelectorAll('.mini-bar').forEach((bar, i) => {
+            setTimeout(() => {
+              (bar as HTMLElement).style.width = bar.getAttribute('data-width') ?? '0%';
+            }, i * 70);
+          });
+        });
+        cat.addEventListener('mouseleave', () => {
+          cat.querySelectorAll('.mini-bar').forEach(bar => {
+            (bar as HTMLElement).style.width = '0';
+          });
+        });
+      });
+
+      // ── Project card hover sheen ──
+      document.querySelectorAll('.proj-card').forEach(card => {
+        const sheen = card.querySelector('.proj-sheen') as HTMLElement | null;
+        if (!sheen) return;
+        card.addEventListener('mouseenter', () => sheen.style.opacity = '1');
+        card.addEventListener('mouseleave', () => sheen.style.opacity = '0');
+      });
+    </script>
+  </body>
+</html>

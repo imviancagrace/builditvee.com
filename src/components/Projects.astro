@@ -1,0 +1,121 @@
+---
+// Projects section — add new projects by extending the array below
+
+interface Project {
+  badge: string;
+  title: string;
+  description: string;
+  tags: string[];
+  featured?: boolean;  // spans 2 columns
+  darkBg?: boolean;    // dark card background
+  link?: string;
+}
+
+const projects: Project[] = [
+  {
+    badge: 'Full-Stack',
+    title: 'Project Alpha',
+    description: 'A scalable platform handling 50k+ daily users. TypeScript + React + PostgreSQL on AWS — built for speed and resilience.',
+    tags: ['React', 'TypeScript', 'PostgreSQL', 'AWS'],
+    featured: true,
+    darkBg: true,
+  },
+  {
+    badge: 'Backend',
+    title: 'API Gateway',
+    description: 'High-performance Go microservice handling 1M+ requests/day with sub-10ms p99.',
+    tags: ['Go', 'Redis', 'Docker'],
+    darkBg: false,
+  },
+  {
+    badge: 'ML / Data',
+    title: 'ML Pipeline',
+    description: 'Automated data pipeline with real-time model predictions.',
+    tags: ['Python', 'TensorFlow'],
+    darkBg: false,
+  },
+  {
+    badge: 'Open Source',
+    title: 'OSS Library',
+    description: 'A developer utility library used by 200+ projects on GitHub. Typed, tested, tree-shakeable.',
+    tags: ['TypeScript', 'Node.js', 'GitHub Actions'],
+    featured: true,
+    darkBg: false,
+  },
+];
+---
+
+<section id="projects" style="padding:7rem 2.5rem; background:#FAF7F4;">
+  <div style="max-width:1100px; margin:0 auto;">
+
+    <!-- Header -->
+    <div class="reveal" style="margin-bottom:3.5rem; display:flex; align-items:flex-end; justify-content:space-between;">
+      <div>
+        <p style="font-family:'DM Sans',sans-serif; font-size:0.7rem; letter-spacing:0.35em; text-transform:uppercase; color:#C41230; margin-bottom:1rem;">
+          Selected Work</p>
+        <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2.2rem,4vw,3.5rem); font-weight:700; color:#1A1210; line-height:1.1;">
+          Projects that<br /><span style="font-style:italic; color:#C41230;">matter.</span>
+        </h2>
+      </div>
+      <a href="#"
+        style="font-family:'DM Sans',sans-serif;font-size:0.8rem;color:#C41230;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;cursor:none;"
+        onmouseenter="this.style.opacity='0.7'" onmouseleave="this.style.opacity='1'">
+        View all
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Grid -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto auto; gap:1.25rem;">
+
+      {projects.map((project, i) => (
+        <div
+          class={`proj-card reveal d${Math.min(i + 1, 5)}`}
+          style={`
+            ${project.featured ? 'grid-column:span 2;' : ''}
+            border-radius:1.25rem; overflow:hidden; position:relative;
+            background:${project.darkBg ? '#1A1210' : i === 1 ? '#F0EAE4' : i === 2 ? 'white' : 'rgba(196,18,48,0.04)'};
+            ${!project.darkBg && i >= 2 ? 'border:1px solid rgba(196,18,48,0.12);' : ''}
+            min-height:${project.featured && i === 0 ? '320px' : project.featured ? '220px' : '320px'};
+            cursor:none;
+            display:flex; flex-direction:column; justify-content:flex-end; padding:2rem;
+          `}>
+
+          {project.darkBg && (
+            <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;" aria-hidden="true">
+              <div style="position:absolute;top:-30px;right:-30px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(196,18,48,0.2);"></div>
+              <div style="position:absolute;top:-60px;right:-60px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(196,18,48,0.1);"></div>
+              <div style="position:absolute;bottom:20px;left:20px;width:80px;height:80px;border-radius:50%;background:rgba(196,18,48,0.06);"></div>
+            </div>
+          )}
+
+          <div style="position:relative;z-index:1;">
+            <span style={`display:inline-block;font-family:'DM Sans',sans-serif;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.75rem;border-radius:999px;background:${project.darkBg ? 'rgba(196,18,48,0.18)' : 'rgba(196,18,48,0.1)'};color:${project.darkBg ? '#E8294A' : '#C41230'};margin-bottom:0.875rem;`}>
+              {project.badge}
+            </span>
+            <h3 style={`font-family:'Playfair Display',serif;font-size:${project.featured && i === 0 ? '1.75rem' : '1.3rem'};font-weight:700;color:${project.darkBg ? '#FAF7F4' : '#1A1210'};margin-bottom:0.5rem;`}>
+              {project.title}
+            </h3>
+            <p style={`font-family:'DM Sans',sans-serif;font-size:${project.featured && i === 0 ? '0.875rem' : '0.85rem'};color:#7A6A62;line-height:1.75;margin-bottom:1.25rem;${project.featured && i === 0 ? 'max-width:380px;' : ''}`}>
+              {project.description}
+            </p>
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              {project.tags.map(tag => (
+                <span style={`font-family:'DM Sans',sans-serif;font-size:0.72rem;padding:0.2rem 0.65rem;border-radius:0.4rem;background:${project.darkBg ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.05)'};color:${project.darkBg ? '#9A8880' : '#5A4D48'};`}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="proj-sheen"
+            style={`position:absolute;inset:0;background:${project.darkBg ? 'linear-gradient(135deg,rgba(196,18,48,0.12),transparent 60%)' : 'rgba(196,18,48,0.05)'};opacity:0;transition:opacity 0.35s;pointer-events:none;`}>
+          </div>
+        </div>
+      ))}
+
+    </div>
+  </div>
+</section>

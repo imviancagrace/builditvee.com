@@ -1,0 +1,24 @@
+---
+// Scrolling tech stack strip
+const techs = [
+  'TypeScript', 'Python', 'React', 'Node.js', 'Go',
+  'PostgreSQL', 'Docker', 'AWS', 'GraphQL', 'Redis', 'Kubernetes',
+];
+---
+
+<div
+  style="overflow:hidden; border-top:1px solid rgba(196,18,48,0.1); border-bottom:1px solid rgba(196,18,48,0.1); background:rgba(196,18,48,0.025); padding:0.85rem 0;"
+  aria-hidden="true">
+  <div class="marquee-inner">
+    {[0, 1].map(() => (
+      <div style="display:flex; align-items:center; gap:2.5rem; padding-right:2.5rem; white-space:nowrap;">
+        {techs.map((tech, i) => (
+          <>
+            <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.95rem; color:#9A8880;">{tech}</span>
+            <span style="color:#C41230; opacity:0.4; font-size:1.1rem;">✦</span>
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

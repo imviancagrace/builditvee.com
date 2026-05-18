@@ -1,0 +1,84 @@
+---
+// About section with headshot photo card
+---
+
+<section id="about" style="padding:7rem 2.5rem; background:#FAF7F4;">
+  <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;">
+
+    <!-- Text -->
+    <div>
+      <p class="reveal"
+        style="font-family:'DM Sans',sans-serif; font-size:0.7rem; letter-spacing:0.35em; text-transform:uppercase; color:#C41230; margin-bottom:1.5rem;">
+        About Me</p>
+      <h2 class="reveal d1"
+        style="font-family:'Playfair Display',serif; font-size:clamp(2.2rem,4vw,3.5rem); font-weight:700; line-height:1.15; color:#1A1210; margin-bottom:1.5rem;">
+        Engineer by logic,<br />
+        <span style="font-style:italic; color:#C41230;">artist by heart.</span>
+      </h2>
+      <p class="reveal d2"
+        style="font-family:'DM Sans',sans-serif; font-size:1rem; line-height:1.85; color:#5A4D48; margin-bottom:1rem;">
+        I build performant systems with an obsession for the details that matter: clean APIs, articulate workflows,
+        thoughtful architecture, and interfaces that feel empowering.
+      </p>
+
+      <!-- Stats -->
+      <div class="reveal d3" style="display:flex; align-items:center; gap:2rem;">
+        <div>
+          <p style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:700; color:#C41230; line-height:1;">4+</p>
+          <p style="font-family:'DM Sans',sans-serif; font-size:0.78rem; color:#9A8880; margin-top:0.2rem; letter-spacing:0.03em;">Years exp.</p>
+        </div>
+        <div style="width:1px; height:36px; background:#E0D6D0;"></div>
+        <div>
+          <p style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:700; color:#C41230; line-height:1;">20+</p>
+          <p style="font-family:'DM Sans',sans-serif; font-size:0.78rem; color:#9A8880; margin-top:0.2rem; letter-spacing:0.03em;">Projects</p>
+        </div>
+        <div style="width:1px; height:36px; background:#E0D6D0;"></div>
+        <div>
+          <p style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:700; color:#C41230; line-height:1;">∞</p>
+          <p style="font-family:'DM Sans',sans-serif; font-size:0.78rem; color:#9A8880; margin-top:0.2rem; letter-spacing:0.03em;">Coffees & Late nights</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo card -->
+    <div class="reveal d2" style="position:relative;">
+      <div style="
+        aspect-ratio:3/4; border-radius:1.25rem; overflow:hidden; position:relative;
+        background:linear-gradient(145deg, #F0EAE4 0%, #E4D5CC 100%);
+      ">
+        <img
+          src="/images/headshot.jpeg"
+          alt="Vianca Martinez"
+          style="width:100%; height:100%; object-fit:cover; object-position:center top;"
+        />
+        <!-- Corner brackets -->
+        <div style="position:absolute;top:16px;right:16px;width:24px;height:24px;border-top:2px solid rgba(196,18,48,0.35);border-right:2px solid rgba(196,18,48,0.35);border-radius:0 3px 0 0;"></div>
+        <div style="position:absolute;bottom:16px;left:16px;width:24px;height:24px;border-bottom:2px solid rgba(196,18,48,0.35);border-left:2px solid rgba(196,18,48,0.35);border-radius:0 0 0 3px;"></div>
+      </div>
+
+      <!-- Floating chip: currently working on -->
+      <div style="
+        position:absolute; bottom:-1.25rem; left:-1.25rem;
+        padding:0.75rem 1.1rem; border-radius:0.875rem;
+        background:white; border:1px solid rgba(196,18,48,0.1);
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+      ">
+        <p style="font-family:'DM Sans',sans-serif;font-size:0.7rem;color:#9A8880;margin-bottom:0.1rem;">Currently working on</p>
+        <p style="font-family:'Playfair Display',serif;font-weight:700;font-size:0.9rem;color:#C41230;">Something impactful ✦</p>
+      </div>
+
+      <!-- Available badge -->
+      <div style="
+        position:absolute; top:1rem; left:-1rem;
+        padding:0.45rem 0.9rem; border-radius:999px;
+        background:white; border:1px solid rgba(196,18,48,0.1);
+        box-shadow:0 4px 16px rgba(0,0,0,0.07);
+        display:flex; align-items:center; gap:0.5rem;
+      ">
+        <div style="width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 2px rgba(34,197,94,0.25);"></div>
+        <p style="font-family:'DM Sans',sans-serif;font-size:0.72rem;color:#5A4D48;white-space:nowrap;">Open to work</p>
+      </div>
+    </div>
+
+  </div>
+</section>

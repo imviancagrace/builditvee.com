@@ -1,0 +1,35 @@
+---
+// Fixed navigation bar with frosted glass effect
+---
+
+<nav style="
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 2.5rem;
+  background: rgba(250,247,244,0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(196,18,48,0.07);
+">
+  <a href="#"
+    style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: #1A1210; text-decoration: none; letter-spacing: -0.01em;">
+    <span style="color: #C41230;">✦</span> VGM
+  </a>
+
+  <div style="display: flex; align-items: center; gap: 2rem;">
+    <a href="#about" class="nav-link" style="text-decoration: none;">About</a>
+    <a href="#stack" class="nav-link" style="text-decoration: none;">Stack</a>
+    <a href="#projects" class="nav-link" style="text-decoration: none;">Projects</a>
+    <a href="https://brieflink.com/v/vvh4w" class="nav-link" style="text-decoration: none;">Resume</a>
+    <a href="#contact" style="
+      font-family: 'DM Sans', sans-serif; font-size: 0.8125rem; font-weight: 500;
+      padding: 0.45rem 1.25rem;
+      background: #C41230; color: white;
+      border-radius: 999px; text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+      cursor: none;
+    " onmouseenter="this.style.opacity='0.88';this.style.transform='translateY(-1px)'"
+      onmouseleave="this.style.opacity='1';this.style.transform=''">Contact</a>
+  </div>
+</nav>
